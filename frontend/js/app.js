@@ -5,6 +5,8 @@ const FenmoApp = (() => {
     summary: {},
     filter: { category: "", timeframe: "all" },
     sort: "date_desc",
+    page: 1,
+    limit: 10,
     isSubmitting: false,
     categories: [],
   };
@@ -30,6 +32,12 @@ const FenmoApp = (() => {
     document
       .getElementById("expense-table")
       .addEventListener("click", handleDeleteClick);
+    document
+      .getElementById("prev-page-btn")
+      .addEventListener("click", handlePrevPage);
+    document
+      .getElementById("next-page-btn")
+      .addEventListener("click", handleNextPage);
 
     fetchExpenses();
   }
@@ -57,11 +65,18 @@ const FenmoApp = (() => {
       sort: state.sort || undefined,
       startDate,
       endDate,
+      page: state.page,
+      limit: state.limit,
     });
 
     if (error) {
       FenmoComponents.showError(error);
       return;
+    }
+
+    if (data.pagination && state.page > data.pagination.totalPages && data.pagination.totalPages > 0) {
+      state.page = data.pagination.totalPages;
+      return fetchExpenses();
     }
 
     state.expenses = data.expenses;
@@ -74,12 +89,13 @@ const FenmoApp = (() => {
 
     FenmoComponents.renderExpenseList(state.expenses);
     FenmoComponents.renderTotal(state.total);
-    FenmoComponents.renderCount(state.expenses.length);
+    FenmoComponents.renderCount(data.pagination ? data.pagination.totalItems : state.expenses.length);
     FenmoComponents.renderCategoryFilter(
       state.categories,
       state.filter.category,
     );
     FenmoComponents.renderCategorySummary(state.summary);
+    FenmoComponents.renderPagination(data.pagination);
   }
 
   async function handleFormSubmit(e) {
@@ -135,21 +151,37 @@ const FenmoApp = (() => {
 
     FenmoComponents.showToast("Expense added successfully!", "success");
     resetForm();
+    state.page = 1;
     await fetchExpenses();
   }
 
   function handleFilterChange(e) {
     state.filter.category = e.target.value;
+    state.page = 1;
     fetchExpenses();
   }
 
   function handleTimeframeChange(e) {
     state.filter.timeframe = e.target.value;
+    state.page = 1;
     fetchExpenses();
   }
 
   function handleSortChange(e) {
     state.sort = e.target.value;
+    state.page = 1;
+    fetchExpenses();
+  }
+
+  function handlePrevPage() {
+    if (state.page > 1) {
+      state.page -= 1;
+      fetchExpenses();
+    }
+  }
+
+  function handleNextPage() {
+    state.page += 1;
     fetchExpenses();
   }
 

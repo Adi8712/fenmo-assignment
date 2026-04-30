@@ -249,7 +249,7 @@ input[type="number"] {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: var(--space-3) var(--space-6);
+  padding: var(--space-3);
   border: none;
   border-radius: var(--radius-sm);
   font-family: var(--font-family);
@@ -279,6 +279,11 @@ input[type="number"] {
 }
 
 .btn--secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
+
+.btn--sm {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+}
 
 .btn__loader {
   display: none;
@@ -399,7 +404,24 @@ input[type="number"] {
 .category-item__total { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-primary); }
 .category-item__count { font-size: var(--font-size-xs); color: var(--color-text-muted); }
 
-.expense-list-container { overflow-x: auto; }
+.expense-list-container {
+  overflow-x: auto;
+}
+
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-6);
+  padding-top: var(--space-4);
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.page-info {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
 
 .expense-table {
   width: 100%; border-collapse: collapse;

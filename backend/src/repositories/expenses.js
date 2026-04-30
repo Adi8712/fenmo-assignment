@@ -58,7 +58,7 @@ class ExpenseRepository {
     return this._insertExpense.run(expense);
   }
 
-  findAll(filters = {}) {
+  findAll(filters = {}, pagination = null) {
     let sql = `
       SELECT id, amount_paise, category, description, date, created_at
       FROM expenses
@@ -88,6 +88,40 @@ class ExpenseRepository {
     } else {
       sql += ` ORDER BY created_at DESC`;
     }
+
+    if (pagination) {
+      sql += ` LIMIT @limit OFFSET @offset`;
+      params.limit = pagination.limit;
+      params.offset = (pagination.page - 1) * pagination.limit;
+    }
+
+    return this.db.prepare(sql).all(params);
+  }
+
+  getStats(filters = {}) {
+    let sql = `
+      SELECT category, COUNT(*) as count, SUM(amount_paise) as total
+      FROM expenses
+      WHERE 1=1
+    `;
+    const params = {};
+
+    if (filters.category && filters.category.trim().length > 0) {
+      sql += ` AND category = @category`;
+      params.category = filters.category.trim();
+    }
+
+    if (filters.startDate) {
+      sql += ` AND date >= @startDate`;
+      params.startDate = filters.startDate;
+    }
+
+    if (filters.endDate) {
+      sql += ` AND date <= @endDate`;
+      params.endDate = filters.endDate;
+    }
+
+    sql += ` GROUP BY category`;
 
     return this.db.prepare(sql).all(params);
   }

@@ -5,6 +5,7 @@ const FenmoComponents = (() => {
     const loading = document.getElementById("loading-state");
     const empty = document.getElementById("empty-state");
     const error = document.getElementById("error-state");
+    const pagination = document.getElementById("pagination-controls");
 
     loading.style.display = "none";
     error.style.display = "none";
@@ -12,11 +13,13 @@ const FenmoComponents = (() => {
     if (expenses.length === 0) {
       container.style.display = "none";
       empty.style.display = "block";
+      pagination.style.display = "none";
       return;
     }
 
     empty.style.display = "none";
     container.style.display = "block";
+    pagination.style.display = "flex";
 
     tbody.innerHTML = expenses
       .map(
@@ -193,6 +196,24 @@ const FenmoComponents = (() => {
     return div.innerHTML;
   }
 
+  function renderPagination(pagination) {
+    const controls = document.getElementById("pagination-controls");
+    const prevBtn = document.getElementById("prev-page-btn");
+    const nextBtn = document.getElementById("next-page-btn");
+    const info = document.getElementById("page-info");
+
+    if (!pagination || pagination.totalPages <= 1) {
+      controls.style.display = "none";
+      return;
+    }
+
+    controls.style.display = "flex";
+    info.textContent = `Page ${pagination.page} of ${pagination.totalPages}`;
+    
+    prevBtn.disabled = pagination.page <= 1;
+    nextBtn.disabled = pagination.page >= pagination.totalPages;
+  }
+
   return {
     renderExpenseList,
     renderTotal,
@@ -203,5 +224,6 @@ const FenmoComponents = (() => {
     showError,
     showToast,
     setSubmitLoading,
+    renderPagination,
   };
 })();

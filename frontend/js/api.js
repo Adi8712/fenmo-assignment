@@ -10,6 +10,7 @@ const FenmoAPI = (() => {
 
     try {
       const response = await fetch(url, {
+        cache: "no-store",
         ...options,
         signal: controller.signal,
       });
@@ -71,13 +72,15 @@ const FenmoAPI = (() => {
     return { data: null, error: "Failed after multiple retries" };
   }
 
-  async function getExpenses({ category, sort, startDate, endDate } = {}) {
+  async function getExpenses({ category, sort, startDate, endDate, page, limit } = {}) {
     try {
       const params = new URLSearchParams();
       if (category) params.set("category", category);
       if (sort) params.set("sort", sort);
       if (startDate) params.set("startDate", startDate);
       if (endDate) params.set("endDate", endDate);
+      if (page) params.set("page", page);
+      if (limit) params.set("limit", limit);
 
       const url = params.toString() ? `${BASE_URL}?${params}` : BASE_URL;
       const response = await fetchWithTimeout(url);

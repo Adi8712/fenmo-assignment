@@ -27,7 +27,7 @@
         </div>
         <h1 class="app-header__title">Fenmo</h1>
       </div>
-      <p class="app-header__subtitle">Track every rupee, effortlessly.</p>
+      <p class="app-header__subtitle">Track every rupee, effortlessly</p>
     </header>
 
     <main class="main-grid">
@@ -115,6 +115,11 @@
           <div id="empty-state" class="empty-state" style="display:none;"><div class="empty-state__icon" aria-hidden="true">📝</div><p class="empty-state__text">No expenses yet. Add your first one!</p></div>
           <div id="expense-list-container" class="expense-list-container" style="display:none;">
             <table class="expense-table" id="expense-table"><thead><tr><th>Date</th><th>Category</th><th>Description</th><th class="text-right">Amount</th><th></th></tr></thead><tbody id="expense-tbody"></tbody></table>
+            <div id="pagination-controls" class="pagination-controls" style="display:none;">
+              <button id="prev-page-btn" class="btn btn--secondary btn--sm" disabled>Previous</button>
+              <span id="page-info" class="page-info">Page 1 of 1</span>
+              <button id="next-page-btn" class="btn btn--secondary btn--sm" disabled>Next</button>
+            </div>
           </div>
         </section>
       </div>

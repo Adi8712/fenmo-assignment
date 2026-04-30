@@ -45,6 +45,8 @@ const listExpensesQuerySchema = z.object({
     .optional(),
   startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date format").optional(),
   endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date format").optional(),
+  page: z.string().regex(/^\d+$/).transform(Number).optional().default("1"),
+  limit: z.string().regex(/^\d+$/).transform(Number).optional().default("10"),
 });
 
 module.exports = { createExpenseSchema, listExpensesQuerySchema };

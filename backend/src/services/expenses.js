@@ -62,31 +62,38 @@ class ExpenseService {
     return { expense: responseExpense, statusCode };
   }
 
-  listExpenses(filters = {}) {
-    const rows = this.repository.findAll(filters);
-    const expenses = rows.map((row) => this._toResponseFormat(row));
-
-    const totalPaise = rows.reduce((sum, row) => sum + row.amount_paise, 0);
-    const total = fromPaise(totalPaise);
-
-    const summaryMap = {};
-    for (const row of rows) {
-      if (!summaryMap[row.category]) {
-        summaryMap[row.category] = { count: 0, totalPaise: 0 };
-      }
-      summaryMap[row.category].count += 1;
-      summaryMap[row.category].totalPaise += row.amount_paise;
-    }
-
+  listExpenses(filters = {}, pagination = { page: 1, limit: 10 }) {
+    const statsRows = this.repository.getStats(filters);
+    
+    let totalPaise = 0;
+    let totalItems = 0;
     const summary = {};
-    for (const [cat, data] of Object.entries(summaryMap)) {
-      summary[cat] = {
-        count: data.count,
-        total: fromPaise(data.totalPaise),
+
+    for (const row of statsRows) {
+      totalPaise += row.total;
+      totalItems += row.count;
+      summary[row.category] = {
+        total: fromPaise(row.total),
+        count: row.count,
       };
     }
 
-    return { expenses, total, summary };
+    const rows = this.repository.findAll(filters, pagination);
+    const expenses = rows.map((row) => this._toResponseFormat(row));
+
+    const totalPages = Math.ceil(totalItems / pagination.limit) || 1;
+
+    return {
+      expenses,
+      total: fromPaise(totalPaise),
+      summary,
+      pagination: {
+        page: pagination.page,
+        limit: pagination.limit,
+        totalItems,
+        totalPages,
+      },
+    };
   }
 
   deleteExpense(id) {
