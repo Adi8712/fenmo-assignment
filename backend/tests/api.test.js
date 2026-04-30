@@ -231,6 +231,62 @@ describe("Expense API", () => {
       expect(res.body.expenses).toHaveLength(0);
       expect(res.body.total).toBe(0);
     });
+
+    test("filters by date range", async () => {
+      await request(app).post("/expenses").send({
+        amount: 10, category: "DateTest", description: "old", date: "2025-01-01",
+      });
+      await request(app).post("/expenses").send({
+        amount: 20, category: "DateTest", description: "mid", date: "2025-01-15",
+      });
+      await request(app).post("/expenses").send({
+        amount: 30, category: "DateTest", description: "new", date: "2025-01-31",
+      });
+
+      const res = await request(app).get("/expenses?category=DateTest&startDate=2025-01-10&endDate=2025-01-20");
+
+      expect(res.status).toBe(200);
+      expect(res.body.expenses).toHaveLength(1);
+      expect(res.body.expenses[0].date).toBe("2025-01-15");
+      expect(res.body.total).toBe(20);
+    });
+  });
+
+  describe("DELETE /expenses/:id", () => {
+    test("deletes an existing expense and returns 204", async () => {
+      // Create an expense to delete
+      const createRes = await request(app).post("/expenses").send({
+        amount: 50,
+        category: "ToDelete",
+        description: "Will be deleted",
+        date: "2025-04-20",
+      });
+      const id = createRes.body.id;
+
+      // Delete it
+      const deleteRes = await request(app).delete(`/expenses/${id}`);
+      expect(deleteRes.status).toBe(204);
+
+      // Verify it's gone
+      const getRes = await request(app).get("/expenses");
+      const found = getRes.body.expenses.find((e) => e.id === id);
+      expect(found).toBeUndefined();
+    });
+
+    test("returns 404 for non-existent expense", async () => {
+      const res = await request(app).delete("/expenses/non-existent-id");
+      expect(res.status).toBe(404);
+    });
+  });
+
+  describe("GET /expenses/export", () => {
+    test("returns CSV file", async () => {
+      const res = await request(app).get("/expenses/export");
+      expect(res.status).toBe(200);
+      expect(res.headers["content-type"]).toMatch(/text\/csv/);
+      expect(res.headers["content-disposition"]).toMatch(/attachment; filename=expenses.csv/);
+      expect(res.text).toContain("Date,Category,Description,Amount");
+    });
   });
 });
 

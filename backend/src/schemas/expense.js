@@ -43,6 +43,8 @@ const listExpensesQuerySchema = z.object({
       errorMap: () => ({ message: "Sort must be 'date_desc' if provided" }),
     })
     .optional(),
+  startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date format").optional(),
+  endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date format").optional(),
 });
 
 module.exports = { createExpenseSchema, listExpensesQuerySchema };

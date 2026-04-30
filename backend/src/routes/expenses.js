@@ -10,6 +10,8 @@ function createExpenseRoutes(controller) {
 
   router.post("/", validate(createExpenseSchema), controller.create);
   router.get("/", validateQuery(listExpensesQuerySchema), controller.list);
+  router.get("/export", controller.exportCsv);
+  router.delete("/:id", controller.remove);
 
   return router;
 }

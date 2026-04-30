@@ -47,26 +47,47 @@ class ExpenseRepository {
       FROM idempotency_keys
       WHERE key = @key
     `);
+
+    this._deleteById = db.prepare(`
+      DELETE FROM expenses
+      WHERE id = @id
+    `);
   }
 
   create(expense) {
     return this._insertExpense.run(expense);
   }
 
-  findAll({ category, sort } = {}) {
-    const hasCategory = category && category.trim().length > 0;
-    const hasSortDesc = sort === "date_desc";
+  findAll(filters = {}) {
+    let sql = `
+      SELECT id, amount_paise, category, description, date, created_at
+      FROM expenses
+      WHERE 1=1
+    `;
+    const params = {};
 
-    if (hasCategory && hasSortDesc) {
-      return this._selectByCategorySorted.all({ category });
+    if (filters.category && filters.category.trim().length > 0) {
+      sql += ` AND category = @category`;
+      params.category = filters.category.trim();
     }
-    if (hasCategory) {
-      return this._selectByCategory.all({ category });
+
+    if (filters.startDate) {
+      sql += ` AND date >= @startDate`;
+      params.startDate = filters.startDate;
     }
-    if (hasSortDesc) {
-      return this._selectAllSorted.all();
+
+    if (filters.endDate) {
+      sql += ` AND date <= @endDate`;
+      params.endDate = filters.endDate;
     }
-    return this._selectAll.all();
+
+    if (filters.sort === "date_desc") {
+      sql += ` ORDER BY date DESC, created_at DESC`;
+    } else {
+      sql += ` ORDER BY created_at DESC`;
+    }
+
+    return this.db.prepare(sql).all(params);
   }
 
   findById(id) {
@@ -79,6 +100,10 @@ class ExpenseRepository {
 
   findIdempotencyKey(key) {
     return this._selectIdempotencyKey.get({ key });
+  }
+
+  delete(id) {
+    return this._deleteById.run({ id });
   }
 }
 

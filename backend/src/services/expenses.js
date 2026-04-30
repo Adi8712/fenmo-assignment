@@ -62,8 +62,8 @@ class ExpenseService {
     return { expense: responseExpense, statusCode };
   }
 
-  listExpenses(options = {}) {
-    const rows = this.repository.findAll(options);
+  listExpenses(filters = {}) {
+    const rows = this.repository.findAll(filters);
     const expenses = rows.map((row) => this._toResponseFormat(row));
 
     const totalPaise = rows.reduce((sum, row) => sum + row.amount_paise, 0);
@@ -87,6 +87,33 @@ class ExpenseService {
     }
 
     return { expenses, total, summary };
+  }
+
+  deleteExpense(id) {
+    const existing = this.repository.findById(id);
+    if (!existing) {
+      const error = new Error("Expense not found");
+      error.statusCode = 404;
+      throw error;
+    }
+
+    this.repository.delete(id);
+    return { success: true };
+  }
+
+  exportCsv() {
+    const expenses = this.repository.findAll({}).map((row) =>
+      this._toResponseFormat(row)
+    );
+    
+    const header = "Date,Category,Description,Amount\n";
+    const rows = expenses.map(e => {
+      // Escape quotes in description
+      const desc = e.description ? `"${e.description.replace(/"/g, '""')}"` : "";
+      return `${e.date},"${e.category}",${desc},${e.amount.toFixed(2)}`;
+    }).join("\n");
+    
+    return header + rows;
   }
 
   _toResponseFormat(row) {
