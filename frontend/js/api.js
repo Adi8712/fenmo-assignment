@@ -71,11 +71,13 @@ const FenmoAPI = (() => {
     return { data: null, error: "Failed after multiple retries" };
   }
 
-  async function getExpenses({ category, sort } = {}) {
+  async function getExpenses({ category, sort, startDate, endDate } = {}) {
     try {
       const params = new URLSearchParams();
       if (category) params.set("category", category);
       if (sort) params.set("sort", sort);
+      if (startDate) params.set("startDate", startDate);
+      if (endDate) params.set("endDate", endDate);
 
       const url = params.toString() ? `${BASE_URL}?${params}` : BASE_URL;
       const response = await fetchWithTimeout(url);

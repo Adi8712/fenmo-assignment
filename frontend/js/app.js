@@ -4,7 +4,7 @@ const FenmoApp = (() => {
     total: 0,
     summary: {},
     filter: { category: "", timeframe: "all" },
-    sort: "",
+    sort: "date_desc",
     isSubmitting: false,
     categories: [],
   };

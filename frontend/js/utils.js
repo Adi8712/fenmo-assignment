@@ -42,12 +42,15 @@ const FenmoUtils = (() => {
     "#EC4899", "#06B6D4", "#84CC16", "#F97316", "#6366F1",
   ];
 
+  const assignedColors = {};
+  let colorIndex = 0;
+
   function getCategoryColor(category) {
-    let hash = 0;
-    for (let i = 0; i < category.length; i++) {
-      hash = category.charCodeAt(i) + ((hash << 5) - hash);
+    if (!assignedColors[category]) {
+      assignedColors[category] = CATEGORY_COLORS[colorIndex % CATEGORY_COLORS.length];
+      colorIndex++;
     }
-    return CATEGORY_COLORS[Math.abs(hash) % CATEGORY_COLORS.length];
+    return assignedColors[category];
   }
 
   return {

@@ -79,7 +79,10 @@
             </div>
             <div class="control-group">
               <label for="sort-order" class="control-label">Sort</label>
-              <select id="sort-order" class="form-select"><option value="">Default</option><option value="date_desc">Newest First</option></select>
+              <select id="sort-order" class="form-select">
+                <option value="date_desc">Newest First</option>
+                <option value="date_asc">Oldest First</option>
+              </select>
             </div>
             <div class="control-group" style="justify-content: flex-end;">
               <a href="/expenses/export" class="btn btn--secondary" download="expenses.csv" style="text-decoration: none;">
@@ -97,7 +100,12 @@
 
         <section class="card card--summary" id="category-summary-section" aria-labelledby="summary-heading" style="display:none;">
           <h2 id="summary-heading" class="card__title">Category Breakdown</h2>
-          <div id="category-summary" class="category-summary"></div>
+          <div class="summary-content">
+            <div class="chart-wrapper">
+              <canvas id="category-chart"></canvas>
+            </div>
+            <div id="category-summary" class="category-summary"></div>
+          </div>
         </section>
 
         <section class="card card--list" aria-labelledby="list-heading">
@@ -114,6 +122,7 @@
   </div>
 
   <div id="toast-container" class="toast-container" aria-live="assertive"></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/api.js"></script>
   <script src="js/components.js"></script>

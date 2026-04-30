@@ -71,13 +71,20 @@ const FenmoComponents = (() => {
       .join("");
   }
 
+  let chartInstance = null;
+
   function renderCategorySummary(summary) {
     const section = document.getElementById("category-summary-section");
     const container = document.getElementById("category-summary");
+    const canvas = document.getElementById("category-chart");
 
     const entries = Object.entries(summary);
     if (entries.length === 0) {
       section.style.display = "none";
+      if (chartInstance) {
+        chartInstance.destroy();
+        chartInstance = null;
+      }
       return;
     }
 
@@ -99,6 +106,46 @@ const FenmoComponents = (() => {
       </div>`,
       )
       .join("");
+
+
+    const labels = entries.map(e => e[0]);
+    const totals = entries.map(e => e[1].total);
+    const colors = labels.map(l => FenmoUtils.getCategoryColor(l));
+
+    if (chartInstance) {
+      chartInstance.data.labels = labels;
+      chartInstance.data.datasets[0].data = totals;
+      chartInstance.data.datasets[0].backgroundColor = colors;
+      chartInstance.update();
+    } else {
+      chartInstance = new Chart(canvas, {
+        type: 'doughnut',
+        data: {
+          labels: labels,
+          datasets: [{
+            data: totals,
+            backgroundColor: colors,
+            borderWidth: 0,
+            hoverOffset: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '70%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return FenmoUtils.formatCurrency(context.raw);
+                }
+              }
+            }
+          }
+        }
+      });
+    }
   }
 
   function showLoading() {
