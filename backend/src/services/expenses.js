@@ -64,7 +64,7 @@ class ExpenseService {
 
   listExpenses(filters = {}, pagination = { page: 1, limit: 10 }) {
     const statsRows = this.repository.getStats(filters);
-    
+
     let totalPaise = 0;
     let totalItems = 0;
     const summary = {};
@@ -109,17 +109,21 @@ class ExpenseService {
   }
 
   exportCsv() {
-    const expenses = this.repository.findAll({}).map((row) =>
-      this._toResponseFormat(row)
-    );
-    
+    const expenses = this.repository
+      .findAll({})
+      .map((row) => this._toResponseFormat(row));
+
     const header = "Date,Category,Description,Amount\n";
-    const rows = expenses.map(e => {
-      // Escape quotes in description
-      const desc = e.description ? `"${e.description.replace(/"/g, '""')}"` : "";
-      return `${e.date},"${e.category}",${desc},${e.amount.toFixed(2)}`;
-    }).join("\n");
-    
+    const rows = expenses
+      .map((e) => {
+        // Escape quotes in description
+        const desc = e.description
+          ? `"${e.description.replace(/"/g, '""')}"`
+          : "";
+        return `${e.date},"${e.category}",${desc},${e.amount.toFixed(2)}`;
+      })
+      .join("\n");
+
     return header + rows;
   }
 

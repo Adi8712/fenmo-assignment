@@ -72,7 +72,14 @@ const FenmoAPI = (() => {
     return { data: null, error: "Failed after multiple retries" };
   }
 
-  async function getExpenses({ category, sort, startDate, endDate, page, limit } = {}) {
+  async function getExpenses({
+    category,
+    sort,
+    startDate,
+    endDate,
+    page,
+    limit,
+  } = {}) {
     try {
       const params = new URLSearchParams();
       if (category) params.set("category", category);

@@ -110,10 +110,9 @@ const FenmoComponents = (() => {
       )
       .join("");
 
-
-    const labels = entries.map(e => e[0]);
-    const totals = entries.map(e => e[1].total);
-    const colors = labels.map(l => FenmoUtils.getCategoryColor(l));
+    const labels = entries.map((e) => e[0]);
+    const totals = entries.map((e) => e[1].total);
+    const colors = labels.map((l) => FenmoUtils.getCategoryColor(l));
 
     if (chartInstance) {
       chartInstance.data.labels = labels;
@@ -122,31 +121,33 @@ const FenmoComponents = (() => {
       chartInstance.update();
     } else {
       chartInstance = new Chart(canvas, {
-        type: 'doughnut',
+        type: "doughnut",
         data: {
           labels: labels,
-          datasets: [{
-            data: totals,
-            backgroundColor: colors,
-            borderWidth: 0,
-            hoverOffset: 4
-          }]
+          datasets: [
+            {
+              data: totals,
+              backgroundColor: colors,
+              borderWidth: 0,
+              hoverOffset: 4,
+            },
+          ],
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          cutout: '70%',
+          cutout: "70%",
           plugins: {
             legend: { display: false },
             tooltip: {
               callbacks: {
-                label: function(context) {
+                label: function (context) {
                   return FenmoUtils.formatCurrency(context.raw);
-                }
-              }
-            }
-          }
-        }
+                },
+              },
+            },
+          },
+        },
       });
     }
   }
@@ -209,7 +210,7 @@ const FenmoComponents = (() => {
 
     controls.style.display = "flex";
     info.textContent = `Page ${pagination.page} of ${pagination.totalPages}`;
-    
+
     prevBtn.disabled = pagination.page <= 1;
     nextBtn.disabled = pagination.page >= pagination.totalPages;
   }

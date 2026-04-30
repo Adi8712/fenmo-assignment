@@ -25,7 +25,7 @@ class ExpenseController {
       const { category, sort, startDate, endDate, page, limit } = req.query;
       const result = this.service.listExpenses(
         { category, sort, startDate, endDate },
-        { page, limit }
+        { page, limit },
       );
       return res.status(200).json(result);
     } catch (err) {

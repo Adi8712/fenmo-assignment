@@ -49,7 +49,7 @@ const FenmoApp = (() => {
     let endDate = undefined;
 
     const today = new Date();
-    
+
     if (state.filter.timeframe === "this_month") {
       const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
       startDate = firstDay.toISOString().split("T")[0];
@@ -74,7 +74,11 @@ const FenmoApp = (() => {
       return;
     }
 
-    if (data.pagination && state.page > data.pagination.totalPages && data.pagination.totalPages > 0) {
+    if (
+      data.pagination &&
+      state.page > data.pagination.totalPages &&
+      data.pagination.totalPages > 0
+    ) {
       state.page = data.pagination.totalPages;
       return fetchExpenses();
     }
@@ -89,7 +93,9 @@ const FenmoApp = (() => {
 
     FenmoComponents.renderExpenseList(state.expenses);
     FenmoComponents.renderTotal(state.total);
-    FenmoComponents.renderCount(data.pagination ? data.pagination.totalItems : state.expenses.length);
+    FenmoComponents.renderCount(
+      data.pagination ? data.pagination.totalItems : state.expenses.length,
+    );
     FenmoComponents.renderCategoryFilter(
       state.categories,
       state.filter.category,
@@ -212,10 +218,12 @@ const FenmoApp = (() => {
     if (!btn) return;
 
     const id = btn.dataset.id;
-    if (!id || !confirm("Are you sure you want to delete this expense?")) return;
+    if (!id || !confirm("Are you sure you want to delete this expense?"))
+      return;
 
     btn.disabled = true;
-    btn.innerHTML = '<span class="btn__loader" style="display:block;width:14px;height:14px;border-width:2px;"></span>';
+    btn.innerHTML =
+      '<span class="btn__loader" style="display:block;width:14px;height:14px;border-width:2px;"></span>';
 
     const { error } = await FenmoAPI.deleteExpense(id);
 

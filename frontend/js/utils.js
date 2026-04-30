@@ -38,8 +38,16 @@ const FenmoUtils = (() => {
   }
 
   const CATEGORY_COLORS = [
-    "#8B5CF6", "#3B82F6", "#10B981", "#F59E0B", "#EF4444",
-    "#EC4899", "#06B6D4", "#84CC16", "#F97316", "#6366F1",
+    "#8B5CF6",
+    "#3B82F6",
+    "#10B981",
+    "#F59E0B",
+    "#EF4444",
+    "#EC4899",
+    "#06B6D4",
+    "#84CC16",
+    "#F97316",
+    "#6366F1",
   ];
 
   const assignedColors = {};
@@ -47,7 +55,8 @@ const FenmoUtils = (() => {
 
   function getCategoryColor(category) {
     if (!assignedColors[category]) {
-      assignedColors[category] = CATEGORY_COLORS[colorIndex % CATEGORY_COLORS.length];
+      assignedColors[category] =
+        CATEGORY_COLORS[colorIndex % CATEGORY_COLORS.length];
       colorIndex++;
     }
     return assignedColors[category];

@@ -8,9 +8,7 @@ const server = app.listen(PORT, () => {
   console.log(
     `[fenmo] Expense Tracker API running on http://localhost:${PORT}`,
   );
-  console.log(
-    `[fenmo] Frontend available at http://localhost:${PORT}`,
-  );
+  console.log(`[fenmo] Frontend available at http://localhost:${PORT}`);
 });
 
 function shutdown() {

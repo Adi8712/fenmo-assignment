@@ -40,11 +40,19 @@ const listExpensesQuerySchema = z.object({
   category: z.string().optional(),
   sort: z
     .enum(["date_desc", "date_asc"], {
-      errorMap: () => ({ message: "Sort must be 'date_desc' or 'date_asc' if provided" }),
+      errorMap: () => ({
+        message: "Sort must be 'date_desc' or 'date_asc' if provided",
+      }),
     })
     .optional(),
-  startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date format").optional(),
-  endDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date format").optional(),
+  startDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date format")
+    .optional(),
+  endDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date format")
+    .optional(),
   page: z.string().regex(/^\d+$/).transform(Number).optional().default("1"),
   limit: z.string().regex(/^\d+$/).transform(Number).optional().default("10"),
 });

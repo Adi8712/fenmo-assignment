@@ -234,16 +234,27 @@ describe("Expense API", () => {
 
     test("filters by date range", async () => {
       await request(app).post("/expenses").send({
-        amount: 10, category: "DateTest", description: "old", date: "2025-01-01",
+        amount: 10,
+        category: "DateTest",
+        description: "old",
+        date: "2025-01-01",
       });
       await request(app).post("/expenses").send({
-        amount: 20, category: "DateTest", description: "mid", date: "2025-01-15",
+        amount: 20,
+        category: "DateTest",
+        description: "mid",
+        date: "2025-01-15",
       });
       await request(app).post("/expenses").send({
-        amount: 30, category: "DateTest", description: "new", date: "2025-01-31",
+        amount: 30,
+        category: "DateTest",
+        description: "new",
+        date: "2025-01-31",
       });
 
-      const res = await request(app).get("/expenses?category=DateTest&startDate=2025-01-10&endDate=2025-01-20");
+      const res = await request(app).get(
+        "/expenses?category=DateTest&startDate=2025-01-10&endDate=2025-01-20",
+      );
 
       expect(res.status).toBe(200);
       expect(res.body.expenses).toHaveLength(1);
@@ -284,7 +295,9 @@ describe("Expense API", () => {
       const res = await request(app).get("/expenses/export");
       expect(res.status).toBe(200);
       expect(res.headers["content-type"]).toMatch(/text\/csv/);
-      expect(res.headers["content-disposition"]).toMatch(/attachment; filename=expenses.csv/);
+      expect(res.headers["content-disposition"]).toMatch(
+        /attachment; filename=expenses.csv/,
+      );
       expect(res.text).toContain("Date,Category,Description,Amount");
     });
   });

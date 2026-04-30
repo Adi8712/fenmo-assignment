@@ -1,136 +1,273 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Fenmo — A production-quality expense tracker with smart filtering, sorting, and real-time totals.">
-  <title>Fenmo — Expense Tracker</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
-  <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb--3" aria-hidden="true"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Fenmo — A production-quality expense tracker with smart filtering, sorting, and real-time totals."
+    />
+    <title>Fenmo — Expense Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb--3" aria-hidden="true"></div>
 
-  <div class="app-container">
-    <header class="app-header">
-      <div class="app-header__brand">
-        <div class="app-header__logo" aria-hidden="true">
-          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-            <rect width="32" height="32" rx="8" fill="url(#logo-grad)"/>
-            <path d="M9 16.5L14 21.5L23 11.5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <defs><linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>
-          </svg>
+    <div class="app-container">
+      <header class="app-header">
+        <div class="app-header__brand">
+          <div class="app-header__logo" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="8" fill="url(#logo-grad)" />
+              <path
+                d="M9 16.5L14 21.5L23 11.5"
+                stroke="white"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <defs>
+                <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32">
+                  <stop stop-color="#8B5CF6" />
+                  <stop offset="1" stop-color="#3B82F6" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h1 class="app-header__title">Fenmo</h1>
         </div>
-        <h1 class="app-header__title">Fenmo</h1>
-      </div>
-      <p class="app-header__subtitle">Track every rupee, effortlessly</p>
-    </header>
+        <p class="app-header__subtitle">Track every rupee, effortlessly</p>
+      </header>
 
-    <main class="main-grid">
-      <section class="card card--form" aria-labelledby="form-heading">
-        <h2 id="form-heading" class="card__title"><span class="card__title-icon">+</span> New Expense</h2>
-        <form id="expense-form" class="expense-form" novalidate>
-          <div class="form-group">
-            <label for="expense-amount" class="form-label">Amount (₹)</label>
-            <input type="number" id="expense-amount" class="form-input" placeholder="0.00" step="0.01" min="0" required autocomplete="off">
-            <span id="amount-error" class="form-error" role="alert"></span>
-          </div>
-          <div class="form-group">
-            <label for="expense-category" class="form-label">Category</label>
-            <input type="text" id="expense-category" class="form-input" placeholder="e.g. Food, Transport" required autocomplete="off" list="category-suggestions">
-            <datalist id="category-suggestions"></datalist>
-            <span id="category-error" class="form-error" role="alert"></span>
-          </div>
-          <div class="form-group">
-            <label for="expense-description" class="form-label">Description</label>
-            <input type="text" id="expense-description" class="form-input" placeholder="What was this for?" autocomplete="off">
-          </div>
-          <div class="form-group">
-            <label for="expense-date" class="form-label">Date</label>
-            <input type="date" id="expense-date" class="form-input" required>
-            <span id="date-error" class="form-error" role="alert"></span>
-          </div>
-          <button type="submit" id="submit-btn" class="btn btn--primary">
-            <span class="btn__text">Add Expense</span>
-            <span class="btn__loader" aria-hidden="true"></span>
-          </button>
-        </form>
-        <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
-      </section>
-
-      <div class="right-column">
-        <section class="card card--controls" aria-label="Expense controls">
-          <div class="controls-row">
-            <div class="control-group">
-              <label for="filter-timeframe" class="control-label">Timeframe</label>
-              <select id="filter-timeframe" class="form-select">
-                <option value="all">All Time</option>
-                <option value="this_month">This Month</option>
-                <option value="last_30">Last 30 Days</option>
-              </select>
+      <main class="main-grid">
+        <section class="card card--form" aria-labelledby="form-heading">
+          <h2 id="form-heading" class="card__title">
+            <span class="card__title-icon">+</span> New Expense
+          </h2>
+          <form id="expense-form" class="expense-form" novalidate>
+            <div class="form-group">
+              <label for="expense-amount" class="form-label">Amount (₹)</label>
+              <input
+                type="number"
+                id="expense-amount"
+                class="form-input"
+                placeholder="0.00"
+                step="0.01"
+                min="0"
+                required
+                autocomplete="off"
+              />
+              <span id="amount-error" class="form-error" role="alert"></span>
             </div>
-            <div class="control-group">
-              <label for="filter-category" class="control-label">Category</label>
-              <select id="filter-category" class="form-select"><option value="">All Categories</option></select>
+            <div class="form-group">
+              <label for="expense-category" class="form-label">Category</label>
+              <input
+                type="text"
+                id="expense-category"
+                class="form-input"
+                placeholder="e.g. Food, Transport"
+                required
+                autocomplete="off"
+                list="category-suggestions"
+              />
+              <datalist id="category-suggestions"></datalist>
+              <span id="category-error" class="form-error" role="alert"></span>
             </div>
-            <div class="control-group">
-              <label for="sort-order" class="control-label">Sort</label>
-              <select id="sort-order" class="form-select">
-                <option value="date_desc">Newest First</option>
-                <option value="date_asc">Oldest First</option>
-              </select>
+            <div class="form-group">
+              <label for="expense-description" class="form-label"
+                >Description</label
+              >
+              <input
+                type="text"
+                id="expense-description"
+                class="form-input"
+                placeholder="What was this for?"
+                autocomplete="off"
+              />
             </div>
-            <div class="control-group" style="justify-content: flex-end;">
-              <a href="/expenses/export" class="btn btn--secondary" download="expenses.csv" style="text-decoration: none;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                Export
-              </a>
+            <div class="form-group">
+              <label for="expense-date" class="form-label">Date</label>
+              <input
+                type="date"
+                id="expense-date"
+                class="form-input"
+                required
+              />
+              <span id="date-error" class="form-error" role="alert"></span>
             </div>
-          </div>
+            <button type="submit" id="submit-btn" class="btn btn--primary">
+              <span class="btn__text">Add Expense</span>
+              <span class="btn__loader" aria-hidden="true"></span>
+            </button>
+          </form>
+          <div
+            id="form-feedback"
+            class="form-feedback"
+            role="status"
+            aria-live="polite"
+          ></div>
         </section>
 
-        <section class="summary-row" aria-label="Expense summary">
-          <div class="card card--stat"><span class="stat-label">Total</span><span class="stat-value" id="total-amount">₹0.00</span></div>
-          <div class="card card--stat"><span class="stat-label">Count</span><span class="stat-value" id="expense-count">0</span></div>
-        </section>
-
-        <section class="card card--summary" id="category-summary-section" aria-labelledby="summary-heading" style="display:none;">
-          <h2 id="summary-heading" class="card__title">Category Breakdown</h2>
-          <div class="summary-content">
-            <div class="chart-wrapper">
-              <canvas id="category-chart"></canvas>
+        <div class="right-column">
+          <section class="card card--controls" aria-label="Expense controls">
+            <div class="controls-row">
+              <div class="control-group">
+                <label for="filter-timeframe" class="control-label"
+                  >Timeframe</label
+                >
+                <select id="filter-timeframe" class="form-select">
+                  <option value="all">All Time</option>
+                  <option value="this_month">This Month</option>
+                  <option value="last_30">Last 30 Days</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="filter-category" class="control-label"
+                  >Category</label
+                >
+                <select id="filter-category" class="form-select">
+                  <option value="">All Categories</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="sort-order" class="control-label">Sort</label>
+                <select id="sort-order" class="form-select">
+                  <option value="date_desc">Newest First</option>
+                  <option value="date_asc">Oldest First</option>
+                </select>
+              </div>
+              <div class="control-group" style="justify-content: flex-end">
+                <a
+                  href="/expenses/export"
+                  class="btn btn--secondary"
+                  download="expenses.csv"
+                  style="text-decoration: none"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    style="margin-right: 6px"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  Export
+                </a>
+              </div>
             </div>
-            <div id="category-summary" class="category-summary"></div>
-          </div>
-        </section>
+          </section>
 
-        <section class="card card--list" aria-labelledby="list-heading">
-          <h2 id="list-heading" class="card__title">Recent Expenses</h2>
-          <div id="loading-state" class="loading-state"><div class="skeleton skeleton--row"></div><div class="skeleton skeleton--row"></div><div class="skeleton skeleton--row"></div></div>
-          <div id="error-state" class="error-state" style="display:none;"><p class="error-state__message" id="error-message"></p><button id="retry-btn" class="btn btn--secondary">Retry</button></div>
-          <div id="empty-state" class="empty-state" style="display:none;"><div class="empty-state__icon" aria-hidden="true">📝</div><p class="empty-state__text">No expenses yet. Add your first one!</p></div>
-          <div id="expense-list-container" class="expense-list-container" style="display:none;">
-            <table class="expense-table" id="expense-table"><thead><tr><th>Date</th><th>Category</th><th>Description</th><th class="text-right">Amount</th><th></th></tr></thead><tbody id="expense-tbody"></tbody></table>
-            <div id="pagination-controls" class="pagination-controls" style="display:none;">
-              <button id="prev-page-btn" class="btn btn--secondary btn--sm" disabled>Previous</button>
-              <span id="page-info" class="page-info">Page 1 of 1</span>
-              <button id="next-page-btn" class="btn btn--secondary btn--sm" disabled>Next</button>
+          <section class="summary-row" aria-label="Expense summary">
+            <div class="card card--stat">
+              <span class="stat-label">Total</span
+              ><span class="stat-value" id="total-amount">₹0.00</span>
             </div>
-          </div>
-        </section>
-      </div>
-    </main>
-  </div>
+            <div class="card card--stat">
+              <span class="stat-label">Count</span
+              ><span class="stat-value" id="expense-count">0</span>
+            </div>
+          </section>
 
-  <div id="toast-container" class="toast-container" aria-live="assertive"></div>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="js/utils.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/components.js"></script>
-  <script src="js/app.js"></script>
-</body>
+          <section
+            class="card card--summary"
+            id="category-summary-section"
+            aria-labelledby="summary-heading"
+            style="display: none"
+          >
+            <h2 id="summary-heading" class="card__title">Category Breakdown</h2>
+            <div class="summary-content">
+              <div class="chart-wrapper">
+                <canvas id="category-chart"></canvas>
+              </div>
+              <div id="category-summary" class="category-summary"></div>
+            </div>
+          </section>
+
+          <section class="card card--list" aria-labelledby="list-heading">
+            <h2 id="list-heading" class="card__title">Recent Expenses</h2>
+            <div id="loading-state" class="loading-state">
+              <div class="skeleton skeleton--row"></div>
+              <div class="skeleton skeleton--row"></div>
+              <div class="skeleton skeleton--row"></div>
+            </div>
+            <div id="error-state" class="error-state" style="display: none">
+              <p class="error-state__message" id="error-message"></p>
+              <button id="retry-btn" class="btn btn--secondary">Retry</button>
+            </div>
+            <div id="empty-state" class="empty-state" style="display: none">
+              <p class="empty-state__text">
+                No expenses yet. Add your first one!
+              </p>
+            </div>
+            <div
+              id="expense-list-container"
+              class="expense-list-container"
+              style="display: none"
+            >
+              <table class="expense-table" id="expense-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th class="text-right">Amount</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="expense-tbody"></tbody>
+              </table>
+              <div
+                id="pagination-controls"
+                class="pagination-controls"
+                style="display: none"
+              >
+                <button
+                  id="prev-page-btn"
+                  class="btn btn--secondary btn--sm"
+                  disabled
+                >
+                  Previous
+                </button>
+                <span id="page-info" class="page-info">Page 1 of 1</span>
+                <button
+                  id="next-page-btn"
+                  class="btn btn--secondary btn--sm"
+                  disabled
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div
+      id="toast-container"
+      class="toast-container"
+      aria-live="assertive"
+    ></div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/app.js"></script>
+  </body>
 </html>
