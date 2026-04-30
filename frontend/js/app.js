@@ -3,7 +3,7 @@ const FenmoApp = (() => {
     expenses: [],
     total: 0,
     summary: {},
-    filter: { category: "" },
+    filter: { category: "", timeframe: "all" },
     sort: "",
     isSubmitting: false,
     categories: [],
@@ -19,11 +19,17 @@ const FenmoApp = (() => {
       .getElementById("filter-category")
       .addEventListener("change", handleFilterChange);
     document
+      .getElementById("filter-timeframe")
+      .addEventListener("change", handleTimeframeChange);
+    document
       .getElementById("sort-order")
       .addEventListener("change", handleSortChange);
     document
       .getElementById("retry-btn")
       .addEventListener("click", fetchExpenses);
+    document
+      .getElementById("expense-table")
+      .addEventListener("click", handleDeleteClick);
 
     fetchExpenses();
   }
@@ -31,9 +37,26 @@ const FenmoApp = (() => {
   async function fetchExpenses() {
     FenmoComponents.showLoading();
 
+    let startDate = undefined;
+    let endDate = undefined;
+
+    const today = new Date();
+    
+    if (state.filter.timeframe === "this_month") {
+      const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+      startDate = firstDay.toISOString().split("T")[0];
+      // endDate can be open or today
+    } else if (state.filter.timeframe === "last_30") {
+      const past = new Date();
+      past.setDate(today.getDate() - 30);
+      startDate = past.toISOString().split("T")[0];
+    }
+
     const { data, error } = await FenmoAPI.getExpenses({
       category: state.filter.category || undefined,
       sort: state.sort || undefined,
+      startDate,
+      endDate,
     });
 
     if (error) {
@@ -120,6 +143,11 @@ const FenmoApp = (() => {
     fetchExpenses();
   }
 
+  function handleTimeframeChange(e) {
+    state.filter.timeframe = e.target.value;
+    fetchExpenses();
+  }
+
   function handleSortChange(e) {
     state.sort = e.target.value;
     fetchExpenses();
@@ -145,6 +173,30 @@ const FenmoApp = (() => {
     document.getElementById("expense-form").reset();
     document.getElementById("expense-date").value = FenmoUtils.getTodayISO();
     clearFormErrors();
+  }
+
+  async function handleDeleteClick(e) {
+    const btn = e.target.closest(".delete-btn");
+    if (!btn) return;
+
+    const id = btn.dataset.id;
+    if (!id || !confirm("Are you sure you want to delete this expense?")) return;
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="btn__loader" style="display:block;width:14px;height:14px;border-width:2px;"></span>';
+
+    const { error } = await FenmoAPI.deleteExpense(id);
+
+    if (error) {
+      FenmoComponents.showToast(error, "error");
+      btn.disabled = false;
+      // Re-render to restore button icon
+      fetchExpenses();
+      return;
+    }
+
+    FenmoComponents.showToast("Expense deleted", "success");
+    fetchExpenses();
   }
 
   return { init };

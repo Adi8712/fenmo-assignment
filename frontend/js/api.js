@@ -98,9 +98,33 @@ const FenmoAPI = (() => {
     }
   }
 
+  async function deleteExpense(id) {
+    try {
+      const response = await fetchWithTimeout(`${BASE_URL}/${id}`, {
+        method: "DELETE",
+      });
+
+      if (response.ok || response.status === 204) {
+        return { data: true, error: null };
+      }
+
+      const body = await response.json().catch(() => ({}));
+      return {
+        data: null,
+        error: body.error?.message || "Failed to delete expense",
+      };
+    } catch (err) {
+      const message =
+        err.name === "AbortError"
+          ? "Request timed out."
+          : "Network error. Please check your connection.";
+      return { data: null, error: message };
+    }
+  }
+
   function sleep(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
   }
 
-  return { createExpense, getExpenses };
+  return { createExpense, getExpenses, deleteExpense };
 })();

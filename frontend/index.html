@@ -66,12 +66,26 @@
         <section class="card card--controls" aria-label="Expense controls">
           <div class="controls-row">
             <div class="control-group">
-              <label for="filter-category" class="control-label">Filter</label>
+              <label for="filter-timeframe" class="control-label">Timeframe</label>
+              <select id="filter-timeframe" class="form-select">
+                <option value="all">All Time</option>
+                <option value="this_month">This Month</option>
+                <option value="last_30">Last 30 Days</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="filter-category" class="control-label">Category</label>
               <select id="filter-category" class="form-select"><option value="">All Categories</option></select>
             </div>
             <div class="control-group">
               <label for="sort-order" class="control-label">Sort</label>
               <select id="sort-order" class="form-select"><option value="">Default</option><option value="date_desc">Newest First</option></select>
+            </div>
+            <div class="control-group" style="justify-content: flex-end;">
+              <a href="/expenses/export" class="btn btn--secondary" download="expenses.csv" style="text-decoration: none;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Export
+              </a>
             </div>
           </div>
         </section>
@@ -92,7 +106,7 @@
           <div id="error-state" class="error-state" style="display:none;"><p class="error-state__message" id="error-message"></p><button id="retry-btn" class="btn btn--secondary">Retry</button></div>
           <div id="empty-state" class="empty-state" style="display:none;"><div class="empty-state__icon" aria-hidden="true">📝</div><p class="empty-state__text">No expenses yet. Add your first one!</p></div>
           <div id="expense-list-container" class="expense-list-container" style="display:none;">
-            <table class="expense-table" id="expense-table"><thead><tr><th>Date</th><th>Category</th><th>Description</th><th class="text-right">Amount</th></tr></thead><tbody id="expense-tbody"></tbody></table>
+            <table class="expense-table" id="expense-table"><thead><tr><th>Date</th><th>Category</th><th>Description</th><th class="text-right">Amount</th><th></th></tr></thead><tbody id="expense-tbody"></tbody></table>
           </div>
         </section>
       </div>
