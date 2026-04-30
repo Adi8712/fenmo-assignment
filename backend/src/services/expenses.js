@@ -1,0 +1,109 @@
+const crypto = require("crypto");
+const { toPaise, fromPaise } = require("../utils/money");
+
+class ExpenseService {
+  constructor(repository, db) {
+    this.repository = repository;
+    this.db = db;
+  }
+
+  createExpense(data, idempotencyKey) {
+    const requestHash = this._hashRequestBody(data);
+
+    if (idempotencyKey) {
+      const existing = this.repository.findIdempotencyKey(idempotencyKey);
+
+      if (existing) {
+        if (existing.request_hash === requestHash) {
+          return {
+            expense: JSON.parse(existing.response),
+            statusCode:
+              existing.status_code === 201 ? 200 : existing.status_code,
+          };
+        }
+
+        const error = new Error(
+          "Idempotency key has already been used with a different request payload",
+        );
+        error.statusCode = 422;
+        throw error;
+      }
+    }
+
+    const now = new Date().toISOString();
+    const expense = {
+      id: crypto.randomUUID(),
+      amount_paise: toPaise(data.amount),
+      category: data.category,
+      description: data.description || "",
+      date: data.date,
+      created_at: now,
+    };
+
+    const responseExpense = this._toResponseFormat(expense);
+    const statusCode = 201;
+
+    const insertTransaction = this.db.transaction(() => {
+      this.repository.create(expense);
+
+      if (idempotencyKey) {
+        this.repository.saveIdempotencyKey({
+          key: idempotencyKey,
+          request_hash: requestHash,
+          response: JSON.stringify(responseExpense),
+          status_code: statusCode,
+          created_at: now,
+        });
+      }
+    });
+
+    insertTransaction();
+
+    return { expense: responseExpense, statusCode };
+  }
+
+  listExpenses(options = {}) {
+    const rows = this.repository.findAll(options);
+    const expenses = rows.map((row) => this._toResponseFormat(row));
+
+    const totalPaise = rows.reduce((sum, row) => sum + row.amount_paise, 0);
+    const total = fromPaise(totalPaise);
+
+    const summaryMap = {};
+    for (const row of rows) {
+      if (!summaryMap[row.category]) {
+        summaryMap[row.category] = { count: 0, totalPaise: 0 };
+      }
+      summaryMap[row.category].count += 1;
+      summaryMap[row.category].totalPaise += row.amount_paise;
+    }
+
+    const summary = {};
+    for (const [cat, data] of Object.entries(summaryMap)) {
+      summary[cat] = {
+        count: data.count,
+        total: fromPaise(data.totalPaise),
+      };
+    }
+
+    return { expenses, total, summary };
+  }
+
+  _toResponseFormat(row) {
+    return {
+      id: row.id,
+      amount: fromPaise(row.amount_paise),
+      category: row.category,
+      description: row.description,
+      date: row.date,
+      created_at: row.created_at,
+    };
+  }
+
+  _hashRequestBody(body) {
+    const normalized = JSON.stringify(body, Object.keys(body).sort());
+    return crypto.createHash("sha256").update(normalized).digest("hex");
+  }
+}
+
+module.exports = { ExpenseService };
