@@ -83,6 +83,8 @@ class ExpenseRepository {
 
     if (filters.sort === "date_desc") {
       sql += ` ORDER BY date DESC, created_at DESC`;
+    } else if (filters.sort === "date_asc") {
+      sql += ` ORDER BY date ASC, created_at ASC`;
     } else {
       sql += ` ORDER BY created_at DESC`;
     }

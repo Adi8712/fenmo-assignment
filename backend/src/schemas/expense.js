@@ -39,8 +39,8 @@ const createExpenseSchema = z.object({
 const listExpensesQuerySchema = z.object({
   category: z.string().optional(),
   sort: z
-    .enum(["date_desc"], {
-      errorMap: () => ({ message: "Sort must be 'date_desc' if provided" }),
+    .enum(["date_desc", "date_asc"], {
+      errorMap: () => ({ message: "Sort must be 'date_desc' or 'date_asc' if provided" }),
     })
     .optional(),
   startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date format").optional(),
